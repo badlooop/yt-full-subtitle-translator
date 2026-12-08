@@ -3,3 +3,4 @@ Thumbs.db
 *.pem
 *.crx
 node_modules/
+_metadata/
