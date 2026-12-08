@@ -1,0 +1,458 @@
+/* Hide YouTube native captions when our translated overlay is active */
+#movie_player.yt-fullsub-hide-native .ytp-caption-window-container {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Subtitle Overlay */
+.yt-fullsub-overlay {
+  position: absolute;
+  left: 50%;
+  bottom: var(--yt-fullsub-bottom, 56px);
+  transform: translateX(-50%);
+  z-index: 60;
+  width: var(--yt-fullsub-max-width, 86%);
+  max-width: 96%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: bottom 0.15s ease;
+}
+
+.ytp-autohide .yt-fullsub-overlay {
+  bottom: calc(var(--yt-fullsub-bottom, 56px) - 24px);
+}
+
+.yt-fullsub-box {
+  position: relative;
+  max-width: 100%;
+  pointer-events: auto;
+  cursor: ns-resize;
+  background: rgba(12, 14, 18, var(--yt-fullsub-bg-opacity, 0.72));
+  backdrop-filter: blur(4px);
+  padding: 6px 18px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  border: 1px solid transparent;
+  line-height: 1.42;
+  user-select: none;
+  transition: border-color 0.15s ease;
+}
+
+.yt-fullsub-box:hover,
+.yt-fullsub-overlay.is-resizing .yt-fullsub-box {
+  border-color: rgba(251, 114, 153, 0.55);
+}
+
+.yt-fullsub-overlay.is-resizing .yt-fullsub-box {
+  width: 100%;
+}
+
+.yt-fullsub-resize-handle {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 10px;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yt-fullsub-resize-handle::after {
+  content: "";
+  width: 3px;
+  height: 50%;
+  min-height: 14px;
+  border-radius: 99px;
+  background: rgba(251, 114, 153, 0);
+  transition: background 0.15s ease;
+}
+
+.yt-fullsub-box:hover .yt-fullsub-resize-handle::after,
+.yt-fullsub-overlay.is-resizing .yt-fullsub-resize-handle::after {
+  background: rgba(251, 114, 153, 0.85);
+}
+
+.yt-fullsub-resize-left {
+  left: 0;
+}
+
+.yt-fullsub-resize-right {
+  right: 0;
+}
+
+.yt-fullsub-size-tip {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(251, 114, 153, 0.92);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.yt-fullsub-translated {
+  color: #ffffff;
+  font-size: var(--yt-fullsub-font-size, 20px);
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+.yt-fullsub-original {
+  color: rgba(235, 240, 248, 0.85);
+  font-size: calc(var(--yt-fullsub-font-size, 20px) * 0.74);
+  margin-top: 3px;
+  font-weight: 400;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Fullscreen scaling */
+.ytp-fullscreen .yt-fullsub-translated {
+  font-size: calc(var(--yt-fullsub-font-size, 20px) * 1.35);
+}
+
+.ytp-fullscreen .yt-fullsub-original {
+  font-size: calc(var(--yt-fullsub-font-size, 20px) * 1.0);
+}
+
+/* Control bar button */
+.yt-fullsub-ctrl-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 44px !important;
+}
+
+.yt-fullsub-btn-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.yt-fullsub-btn-badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 99px;
+  display: none;
+  line-height: 1.2;
+}
+
+.yt-fullsub-btn-badge.is-loading {
+  display: inline-block;
+  background: #fb7299;
+  color: #fff;
+}
+
+.yt-fullsub-btn-badge.is-ready {
+  display: inline-block;
+  background: #22c55e;
+  color: #fff;
+}
+
+/* Floating quick-access pill in top-right of video player */
+.yt-fullsub-fab {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 85;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(20, 22, 28, 0.76);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+
+.yt-fullsub-fab:hover {
+  opacity: 1;
+  background: rgba(251, 114, 153, 0.92);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.ytp-autohide .yt-fullsub-fab {
+  opacity: 0.18;
+}
+
+.ytp-autohide .yt-fullsub-fab:hover {
+  opacity: 1;
+}
+
+.yt-fullsub-fab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+}
+
+.yt-fullsub-fab-dot.is-loading {
+  background: #fb7299;
+  box-shadow: 0 0 8px #fb7299;
+}
+
+.yt-fullsub-fab-dot.is-ready {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+/* Floating Control Panel */
+.yt-fullsub-panel {
+  position: absolute;
+  right: 14px;
+  bottom: 62px;
+  width: 310px;
+  z-index: 90;
+  background: rgba(20, 22, 28, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  color: #f3f4f6;
+  font-size: 13px;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.yt-fullsub-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.yt-fullsub-panel-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #fff;
+}
+
+.yt-fullsub-close-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.yt-fullsub-close-btn:hover {
+  color: #fff;
+}
+
+.yt-fullsub-panel-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.yt-fullsub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.yt-fullsub-row label {
+  color: #cbd5e1;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.yt-fullsub-track-select {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  outline: none;
+}
+
+.yt-fullsub-track-select option {
+  background: #1e2028;
+  color: #fff;
+}
+
+.yt-fullsub-seg {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.yt-fullsub-seg button {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.yt-fullsub-seg button.active {
+  background: #fb7299;
+  color: #fff;
+  font-weight: 600;
+}
+
+.yt-fullsub-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.yt-fullsub-primary-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #fb7299, #f25d8e);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yt-fullsub-primary-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.yt-fullsub-primary-btn.is-danger {
+  background: #ef4444;
+}
+
+.yt-fullsub-primary-btn:disabled,
+.yt-fullsub-secondary-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.yt-fullsub-secondary-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.yt-fullsub-secondary-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.yt-fullsub-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.yt-fullsub-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.yt-fullsub-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #fb7299, #38bdf8);
+  transition: width 0.25s ease;
+}
+
+.yt-fullsub-progress-text {
+  font-size: 11.5px;
+  color: #93c5fd;
+}
+
+.yt-fullsub-error {
+  font-size: 12px;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 6px;
+  padding: 6px 8px;
+  word-break: break-word;
+}
+
+.yt-fullsub-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+.yt-fullsub-model-tag {
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yt-fullsub-export-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.yt-fullsub-link-btn {
+  background: none;
+  border: none;
+  color: #60a5fa;
+  font-size: 11.5px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.yt-fullsub-link-btn:disabled {
+  color: #4b5563;
+  cursor: not-allowed;
+}
+
+.yt-fullsub-link-btn:hover:not(:disabled) {
+  text-decoration: underline;
+}

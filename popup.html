@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YT 全文大模型字幕翻译</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="title">YT 全文大模型字幕翻译</div>
+      <div class="subtitle">提前整条翻译 · 带上下文 · 本地缓存</div>
+    </header>
+
+    <section class="section">
+      <div class="label-row">
+        <span class="section-title">快捷预设</span>
+      </div>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-preset="bili-nailong">B站 Nailong (推荐)</button>
+        <button type="button" class="preset-btn" data-preset="bili-9b">B站 9B (快)</button>
+        <button type="button" class="preset-btn" data-preset="ollama">本地 Ollama</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="field">
+        <label for="apiBaseUrl">API 地址 (OpenAI 兼容)</label>
+        <input id="apiBaseUrl" type="text" placeholder="https://index-translate.bilibili.com/v1" />
+      </div>
+
+      <div class="field">
+        <label for="model">模型名称</label>
+        <input id="model" type="text" list="modelSuggestions" placeholder="Index-Translate-35B-A3B" />
+        <datalist id="modelSuggestions">
+          <option value="Index-Translate-35B-A3B"></option>
+          <option value="Index-Nailong-9B"></option>
+          <option value="Index-Translate-9B"></option>
+          <option value="Index-Translate-2B"></option>
+          <option value="Index-Nailong-2B"></option>
+        </datalist>
+      </div>
+
+      <div class="field">
+        <label for="apiKey">API Key（B站免费接口留空即可）</label>
+        <input id="apiKey" type="password" placeholder="可留空" />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="targetLang">目标语言</label>
+          <select id="targetLang">
+            <option value="简体中文">简体中文</option>
+            <option value="繁體中文">繁體中文</option>
+            <option value="English">English</option>
+            <option value="日本語">日本語</option>
+            <option value="한국어">한국어</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="batchSize">每批翻译句数</label>
+          <input id="batchSize" type="number" min="10" max="120" step="5" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="concurrency">并发批次数 (1-4)</label>
+          <input id="concurrency" type="number" min="1" max="4" step="1" />
+        </div>
+        <div class="field">
+          <label for="fontSize">字幕字号 (<span id="fontSizeVal">20</span>px)</label>
+          <input id="fontSize" type="range" min="14" max="32" step="1" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="maxWidthPct">字幕最大宽度 (<span id="maxWidthPctVal">86</span>%，也可直接在视频上拖拽调节)</label>
+        <input id="maxWidthPct" type="range" min="30" max="96" step="2" />
+      </div>
+    </section>
+
+    <section class="section switches">
+      <label class="switch-row">
+        <input id="autoTranslate" type="checkbox" />
+        <span>打开外语视频自动开始全文翻译</span>
+      </label>
+      <label class="switch-row">
+        <input id="mergeAsr" type="checkbox" />
+        <span>智能合并 YouTube 自动字幕碎片（推荐）</span>
+      </label>
+    </section>
+
+    <div class="actions">
+      <button id="saveBtn" class="btn primary">保存设置</button>
+      <button id="testBtn" class="btn secondary">测试连接</button>
+      <button id="clearCacheBtn" class="btn ghost" title="清空当前 YouTube 页面缓存">清缓存</button>
+    </div>
+
+    <div id="statusBox" class="status" style="display:none;"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
